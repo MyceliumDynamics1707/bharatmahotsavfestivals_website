@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# macOS archive junk from unzipped client folders
+__MACOSX/
+._*
+
+# Client source material (docx + original photography); carries its own git
+# repo, and nothing in the build reads from it.
+content/

@@ -1,26 +1,321 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Surfaces */
+  --color-paper: #f1f1ef;
+  --color-paper-raised: #fbfbfa;
+  --color-hairline: #dededa;
+  --color-hairline-strong: #c9c9c4;
+
+  /* Ink */
+  --color-ink: #0c0c0d;
+  --color-ink-soft: #17171b;
+  --color-ink-line: #ffffff1f;
+  --color-secondary: #5b5b5e;
+  --color-muted: #94949a;
+
+  /* Structural accent — the institutional voice */
+  --color-indigo: #232873;
+  --color-indigo-soft: #4a51b8;
+  --color-indigo-lift: #9aa0f0;
+
+  /* Honours accent — reserved for the Bharat Gaurav Samman thread only */
+  --color-marigold: #d19426;
+  --color-marigold-deep: #7d5410;
+  --color-marigold-lift: #f0bb5c;
+
+  --font-display: var(--font-anek-latin), ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--font-anek-deva), var(--font-anek-latin), sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-card: 18px;
+  --radius-panel: 26px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--color-indigo);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Display type is set tight and optically loosened by hand per size. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .deva {
+    font-family: var(--font-deva);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Scroll reveal — driven by IntersectionObserver in <Reveal /> */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hairline-top {
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  /* Placeholder media fill — reads as an intentional frame, not a broken image. */
+  .media-placeholder {
+    background-image:
+      linear-gradient(135deg, #ffffff0d 0%, #0000000d 100%),
+      repeating-linear-gradient(
+        -45deg,
+        transparent 0 9px,
+        color-mix(in oklab, currentColor 8%, transparent) 9px 10px
+      );
+  }
+}
+
+/*
+ * Load splash.
+ *
+ * Timeline over 2.8s: 0.2s of white, 1.4s typing, the Devanagari fades in
+ * beneath, a short hold, then the sheet clears. `forwards` leaves it hidden,
+ * and the global reduced-motion rule collapses the duration so the animation
+ * lands on that hidden end state immediately — which is exactly the right
+ * behaviour there, no splash at all.
+ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  /* Never intercepts input, even mid-animation. */
+  pointer-events: none;
+  animation: splash-out 2.8s ease-in-out forwards;
+}
+
+@keyframes splash-out {
+  0%,
+  84% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.splash-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding-inline: 1.5rem;
+}
+
+/* Invisible copy of the finished word: gives the box its final width up front. */
+.splash-measure {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(1.75rem, 7vw, 4.5rem);
+  color: var(--color-ink);
+}
+
+.splash-measure::before {
+  content: attr(data-text);
+  visibility: hidden;
+}
+
+.splash-type {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 0.055em solid var(--color-indigo);
+  animation-name: splash-type, splash-caret;
+  animation-duration: 1.4s, 0.7s;
+  animation-delay: 0.2s, 0.2s;
+  animation-fill-mode: forwards, none;
+  animation-iteration-count: 1, 4;
+  /* Falls back to 15 if the variable is ever missing; the reveal still
+     completes either way, only its cadence depends on this. */
+  animation-timing-function: steps(var(--splash-steps, 15), end), step-end;
+}
+
+@keyframes splash-type {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes splash-caret {
+  50% {
+    border-right-color: transparent;
+  }
+}
+
+.splash-deva {
+  font-size: clamp(0.85rem, 2.4vw, 1.35rem);
+  color: var(--color-secondary);
+  opacity: 0;
+  animation: splash-deva 0.5s ease-out 1.6s forwards;
+}
+
+@keyframes splash-deva {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Odometer counter. Long and heavily eased-out, so the digits arrive fast and
+ * then visibly settle rather than snapping.
+ */
+.odometer-strip {
+  transition: transform 1600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odometer-strip {
+    transition: none;
+  }
+}
+
+/*
+ * Hero slideshow.
+ *
+ * The @keyframes themselves are generated in hero.tsx from the slide count, so
+ * the cross-fade stays correct whatever number of images is configured. These
+ * rules carry everything that does not depend on that count.
+ */
+.hero-base,
+.hero-slide,
+.hero-marker {
+  animation-duration: var(--hero-cycle);
+  animation-delay: var(--hero-delay, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: opacity, transform;
+}
+
+/* The floor of the stack: never fades, only pushes in. */
+.hero-base {
+  animation-name: hero-base;
+}
+
+.hero-slide {
+  opacity: 0;
+  animation-name: hero-slide;
+}
+
+.hero-marker {
+  opacity: 0.25;
+  animation-name: hero-marker;
+}
+
+/*
+ * Reduced motion keeps the first frame and drops the rest — without this the
+ * global animation kill would leave every slide at the keyframe's opacity 0
+ * and the hero would render as a black box.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-base,
+  .hero-slide,
+  .hero-marker {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* The floor image is already opaque, so hiding the rest leaves a still. */
+  .hero-slide {
+    opacity: 0;
+  }
+
+  .hero-marker:first-child {
+    opacity: 1;
+  }
+}
+
+/*
+ * Without JavaScript the IntersectionObserver never fires, so every revealed
+ * block would stay at opacity 0. Show it all, and swap the animated counters
+ * for their plain <noscript> figures.
+ */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

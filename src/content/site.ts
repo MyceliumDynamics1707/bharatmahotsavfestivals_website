@@ -1,0 +1,59 @@
+export const site = {
+  name: "Bharat Mahotsav",
+  nameDeva: "भारत महोत्सव",
+  festivalLine: "A Festival of One India",
+  tagline: "One India. One Vision. One Future.",
+  lede:
+    "A landmark celebration of UK–India partnership — business, culture and heritage, brought together under one roof.",
+  about:
+    "Bharat Mahotsav is a global platform that brings India to the world, and the world closer to India. Rooted in the spirit of One India, it celebrates the diversity and strength of the nation across business, heritage, art, culture, fashion and innovation.",
+  // TODO: real contact details not supplied in the client documents.
+  email: "info@bharatmahotsavfestivals.com",
+  address: "London, United Kingdom",
+};
+
+/** TODO: live URLs to be supplied — the documents only say "attach hyperlinks". */
+export const socials = [
+  { label: "Instagram", href: "#" },
+  { label: "LinkedIn", href: "#" },
+  { label: "Facebook", href: "#" },
+];
+
+/** Top-level nav. Home is a long scroll; each item below has its own route too. */
+export const nav = [
+  { label: "About", href: "/about", anchor: "#about" },
+  { label: "Editions", href: "/editions", anchor: "#editions" },
+  { label: "Airwalks", href: "/airwalks", anchor: "#airwalks" },
+  { label: "Awards", href: "/awards", anchor: "#awards" },
+  { label: "Gallery", href: "/gallery", anchor: "#gallery" },
+  { label: "Press", href: "/press", anchor: "#press" },
+  { label: "Team", href: "/team", anchor: "#team" },
+];
+
+export const footerNav = [
+  {
+    heading: "Festival",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Editions", href: "/editions" },
+      { label: "Airwalks", href: "/airwalks" },
+      { label: "Bharat Gaurav Samman", href: "/awards" },
+    ],
+  },
+  {
+    heading: "Archive",
+    links: [
+      { label: "Gallery", href: "/gallery" },
+      { label: "Press", href: "/press" },
+      { label: "Testimonials", href: "/testimonials" },
+    ],
+  },
+  {
+    heading: "Organisation",
+    links: [
+      { label: "Team", href: "/team" },
+      { label: "Associates", href: "/associates" },
+      { label: "CSR — Confluence", href: "/csr" },
+    ],
+  },
+];

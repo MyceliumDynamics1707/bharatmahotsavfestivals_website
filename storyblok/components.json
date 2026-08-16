@@ -1,0 +1,93 @@
+{
+  "components": [
+    {
+      "name": "edition",
+      "display_name": "Edition",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "title": { "type": "text", "pos": 0, "required": true, "display_name": "Title" },
+        "year": { "type": "text", "pos": 1, "required": true, "description": "Sorts the ledger, newest first" },
+        "series": { "type": "text", "pos": 2, "description": "e.g. Festival of One India" },
+        "city": { "type": "text", "pos": 3, "required": true },
+        "country": { "type": "text", "pos": 4 },
+        "dates": { "type": "text", "pos": 5, "description": "e.g. 14 – 18 November 2025" },
+        "blurb": { "type": "textarea", "pos": 6, "max_length": 300 },
+        "cover": {
+          "type": "asset",
+          "filetypes": ["images"],
+          "pos": 7,
+          "display_name": "Cover image",
+          "description": "Shown at 16:9. Set the focus point so crops stay sensible."
+        },
+        "locations": {
+          "type": "bloks",
+          "pos": 8,
+          "restrict_components": true,
+          "component_whitelist": ["location"]
+        },
+        "stats": {
+          "type": "bloks",
+          "pos": 9,
+          "restrict_components": true,
+          "component_whitelist": ["stat"]
+        }
+      }
+    },
+    {
+      "name": "location",
+      "display_name": "Location",
+      "is_root": false,
+      "is_nestable": true,
+      "schema": {
+        "name": { "type": "text", "pos": 0, "required": true, "description": "e.g. Craft village" },
+        "venue": { "type": "text", "pos": 1, "required": true },
+        "city": { "type": "text", "pos": 2 },
+        "dates": { "type": "text", "pos": 3, "description": "e.g. 15 – 18 Nov" }
+      }
+    },
+    {
+      "name": "stat",
+      "display_name": "Stat",
+      "is_root": false,
+      "is_nestable": true,
+      "schema": {
+        "label": { "type": "text", "pos": 0, "required": true },
+        "value": { "type": "text", "pos": 1, "required": true }
+      }
+    },
+    {
+      "name": "album",
+      "display_name": "Gallery album",
+      "is_root": true,
+      "is_nestable": false,
+      "schema": {
+        "title": { "type": "text", "pos": 0, "required": true },
+        "edition": { "type": "text", "pos": 1, "description": "e.g. London 2025" },
+        "kind": {
+          "type": "option",
+          "pos": 2,
+          "use_uuid": false,
+          "default_value": "photo",
+          "options": [
+            { "name": "Photo", "value": "photo" },
+            { "name": "Video", "value": "video" }
+          ]
+        },
+        "cover": {
+          "type": "asset",
+          "filetypes": ["images"],
+          "pos": 3,
+          "description": "Shown at 4:5. Falls back to the first image if empty."
+        },
+        "images": {
+          "type": "multiasset",
+          "filetypes": ["images"],
+          "pos": 4,
+          "display_name": "Images",
+          "description": "Multi-select upload. The album count is derived from this."
+        }
+      }
+    }
+  ]
+}

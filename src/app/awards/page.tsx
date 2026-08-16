@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page-hero";
+import { MediaFrame } from "@/components/media-frame";
+import { Reveal } from "@/components/reveal";
+import { Container, Section } from "@/components/section";
+import { awardsIntro, recipients } from "@/content/awards";
+
+export const metadata: Metadata = {
+  title: "Bharat Gaurav Samman",
+  description: awardsIntro.quote,
+};
+
+export default function AwardsPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Awards"
+        title={awardsIntro.title}
+        lede={awardsIntro.blurb}
+        accent="marigold"
+        meta={[{ label: "Honourees", value: String(recipients.length) }]}
+      />
+
+      <Section className="!pt-0">
+        <Container>
+          <Reveal>
+            <blockquote className="display max-w-3xl text-[clamp(1.5rem,3.6vw,2.4rem)] text-marigold-deep">
+              “{awardsIntro.quote}”
+            </blockquote>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <div className="mt-12">
+              <MediaFrame
+                media={{
+                  src: "/images/samman-recipients-stage.webp",
+                  alt: "Bharat Gaurav Samman recipients on stage",
+                }}
+                ratio="16 / 9"
+                sizes="100vw"
+              />
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+
+      <Section id="recipients" className="border-t border-hairline">
+        <Container>
+          <Reveal>
+            <h2 className="display text-[clamp(1.9rem,4.4vw,2.8rem)]">The honours roll</h2>
+          </Reveal>
+
+          <ol className="mt-12 border-t border-hairline">
+            {recipients.map((recipient, i) => (
+              <Reveal key={recipient.name} delay={Math.min(i, 8) * 40} as="li">
+                <div className="grid gap-2 border-b border-hairline py-7 md:grid-cols-12 md:items-baseline md:gap-6">
+                  <span className="mono-label text-marigold md:col-span-1">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="display text-[1.5rem] md:col-span-5">{recipient.name}</h3>
+                  {recipient.title ? (
+                    <p className="text-[0.9375rem] leading-snug text-secondary md:col-span-6">
+                      {recipient.title}
+                    </p>
+                  ) : null}
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+
+          <Reveal>
+            <p className="mono-label mt-8 text-muted">
+              Edition and year per honouree still to be confirmed
+            </p>
+          </Reveal>
+        </Container>
+      </Section>
+    </>
+  );
+}
