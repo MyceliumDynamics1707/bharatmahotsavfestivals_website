@@ -1,26 +1,28 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Hero } from "@/components/hero";
 import { Counters } from "@/components/counters";
 import { EditionsLedger } from "@/components/editions-ledger";
 import { MediaFrame } from "@/components/media-frame";
 import { VideoEmbed } from "@/components/video-embed";
 import { Reveal } from "@/components/reveal";
+import { Avatar } from "@/components/avatar";
 import { ArrowLink, Button, Container, Section, SectionHead } from "@/components/section";
 import { site } from "@/content/site";
 import { programmes } from "@/content/programmes";
 import { designers, airwalksIntro } from "@/content/airwalks";
 import type { Participant } from "@/content/types";
 import { awardsIntro, recipients } from "@/content/awards";
-import { getAlbums } from "@/content/gallery";
 import { getEditions } from "@/content/editions";
-import { printCoverage, videoCoverage } from "@/content/press";
+import { albumCover, photoAlbums, photoCount } from "@/content/photos";
+import { featuredClippings, videoCoverage } from "@/content/press";
 import { boards } from "@/content/team";
 import { associates } from "@/content/associates";
 import { csr } from "@/content/csr";
 import { testimonials } from "@/content/testimonials";
 
 export default async function Home() {
-  const [editions, albums] = await Promise.all([getEditions(), getAlbums()]);
+  const editions = await getEditions();
 
   return (
     <>
@@ -143,15 +145,18 @@ export default async function Home() {
                   href="/awards#recipients"
                   className="group flex h-full items-baseline justify-between gap-6 bg-paper-raised px-8 py-7 transition-colors hover:bg-white"
                 >
-                  <div>
-                    <h3 className="display text-[1.35rem] transition-colors group-hover:text-marigold-deep">
-                      {recipient.name}
-                    </h3>
-                    {recipient.title ? (
-                      <p className="mt-1.5 text-sm leading-snug text-secondary">
-                        {recipient.title}
-                      </p>
-                    ) : null}
+                  <div className="flex items-center gap-4">
+                    <Avatar name={recipient.name} photo={recipient.photo} size={46} accent="marigold" />
+                    <div>
+                      <h3 className="display text-[1.35rem] transition-colors group-hover:text-marigold-deep">
+                        {recipient.name}
+                      </h3>
+                      {recipient.title ? (
+                        <p className="mt-1.5 text-sm leading-snug text-secondary">
+                          {recipient.title}
+                        </p>
+                      ) : null}
+                    </div>
                   </div>
                 </Link>
               </Reveal>
@@ -172,17 +177,18 @@ export default async function Home() {
           <SectionHead
             eyebrow="Gallery"
             title="Photos and video, edition by edition."
+            lede={`${photoCount} photographs across ${photoAlbums.length} events, from 2017 onwards.`}
             action={{ label: "Open the gallery", href: "/gallery" }}
           />
 
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {albums.slice(0, 4).map((album, i) => (
+            {photoAlbums.slice(0, 4).map((album, i) => (
               <Reveal key={album.slug} delay={i * 70}>
-                <Link href={`/gallery#${album.slug}`} className="group block">
+                <Link href={`/gallery/${album.slug}`} className="group block">
                   <div className="overflow-hidden rounded-[var(--radius-card)]">
                     <div className="transition-transform duration-500 group-hover:scale-[1.03]">
                       <MediaFrame
-                        media={album.cover}
+                        media={albumCover(album)}
                         ratio="4 / 5"
                         sizes="(min-width: 768px) 25vw, 50vw"
                       />
@@ -190,7 +196,7 @@ export default async function Home() {
                   </div>
                   <p className="mt-4 font-medium">{album.title}</p>
                   <p className="mono-label mt-1.5 text-muted">
-                    {album.edition} · {album.count} {album.kind === "video" ? "clips" : "photos"}
+                    {album.place} · {album.photos.length} photos
                   </p>
                 </Link>
               </Reveal>
@@ -200,7 +206,7 @@ export default async function Home() {
       </Section>
 
       {/* Press — hidden entirely until coverage is supplied. */}
-      {printCoverage.length || videoCoverage.length ? (
+      {featuredClippings.length || videoCoverage.length ? (
       <Section id="press" tone="ink">
         <Container>
           <SectionHead
@@ -213,20 +219,28 @@ export default async function Home() {
           <div className="grid gap-12 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-5">
               <p className="mono-label mb-6 text-white/40">Print</p>
-              <ul>
-                {printCoverage.slice(0, 4).map((item) => (
-                  <li key={item.headline} className="border-t border-ink-line last:border-b">
-                    <a href={item.url} className="group block py-5">
-                      <p className="mono-label text-white/40">
-                        {item.publication} · {item.date}
-                      </p>
-                      <p className="mt-2 text-[0.9375rem] leading-snug text-white/75 transition-colors group-hover:text-white">
-                        {item.headline}
-                      </p>
-                    </a>
-                  </li>
+              {/* Cropped to the top of each cutting, which is where the
+                  masthead and headline sit — the full scans are on /press. */}
+              <Link href="/press#cuttings" className="group grid grid-cols-2 gap-4">
+                {featuredClippings.map((clipping) => (
+                  <figure key={clipping.src}>
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] bg-white">
+                      <Image
+                        src={clipping.src}
+                        alt={clipping.alt}
+                        fill
+                        sizes="(min-width: 768px) 20vw, 45vw"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    {clipping.outlet ? (
+                      <figcaption className="mono-label mt-3 text-white/40">
+                        {clipping.outlet}
+                      </figcaption>
+                    ) : null}
+                  </figure>
                 ))}
-              </ul>
+              </Link>
             </div>
 
             <div className="md:col-span-7">
@@ -260,8 +274,11 @@ export default async function Home() {
                   className="group flex h-full flex-col justify-between gap-10 bg-paper-raised p-8 transition-colors hover:bg-white"
                 >
                   <div>
-                    <h3 className="display text-[1.4rem]">{member.name}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-secondary">{member.role}</p>
+                    <div className="flex items-center gap-4">
+                      <Avatar name={member.name} photo={member.photo} size={52} />
+                      <h3 className="display text-[1.4rem]">{member.name}</h3>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-secondary">{member.role}</p>
                   </div>
                   <p className="mono-label text-muted">{member.organisation ?? ""}</p>
                 </Link>

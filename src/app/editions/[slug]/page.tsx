@@ -6,6 +6,9 @@ import { MediaFrame } from "@/components/media-frame";
 import { Reveal } from "@/components/reveal";
 import { Container, Section, SectionHead } from "@/components/section";
 import { getEditions, getEdition, getEditionSlugs, placeOf } from "@/content/editions";
+import { pressGroups } from "@/content/press";
+import { albumForEdition } from "@/content/photos";
+import { PhotoGrid } from "@/components/photo-grid";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -30,6 +33,10 @@ export default async function EditionPage({ params }: Params) {
 
   const index = editions.findIndex((e) => e.slug === slug);
   const next = editions[(index + 1) % editions.length];
+  const press = pressGroups.find((group) => group.edition === slug);
+  const album = albumForEdition(slug);
+  // The cover already leads the page; the strip below shows the rest.
+  const strip = album?.photos.filter((_, i) => i !== album.cover).slice(0, 12) ?? [];
 
   return (
     <>
@@ -78,6 +85,50 @@ export default async function EditionPage({ params }: Params) {
           </ol>
         </Container>
       </Section>
+      ) : null}
+
+      {/* Shown only for the editions the photo archive actually covers. */}
+      {album && strip.length ? (
+        <Section id="photographs" className="border-t border-hairline">
+          <Container>
+            <SectionHead
+              eyebrow="Photographs"
+              title={`${album.photos.length} frames from this edition.`}
+              action={
+                album.photos.length > strip.length
+                  ? { label: "See them all", href: `/gallery/${album.slug}` }
+                  : undefined
+              }
+            />
+
+            <PhotoGrid photos={strip} label={`${album.event}, ${album.place}`} />
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* Shown only for the editions the press archive actually covers. */}
+      {press ? (
+        <Section className="border-t border-hairline !py-14 md:!py-16">
+          <Container>
+            <Link
+              href={`/press#press-${press.slug}`}
+              className="group flex flex-wrap items-baseline justify-between gap-4"
+            >
+              <span>
+                <span className="mono-label text-secondary">In the press</span>
+                <span className="display mt-3 block text-[clamp(1.4rem,3.4vw,2.1rem)]">
+                  {press.clippings.length} cuttings from this edition
+                </span>
+              </span>
+              <span
+                className="text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink"
+                aria-hidden
+              >
+                →
+              </span>
+            </Link>
+          </Container>
+        </Section>
       ) : null}
 
       <Section tone="ink" className="!py-16 md:!py-20">

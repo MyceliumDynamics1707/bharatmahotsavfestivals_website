@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
@@ -40,19 +41,27 @@ export function SiteHeader() {
         }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-6 px-6 md:h-20 md:px-10">
-          <Link href="/" className="group flex items-baseline gap-2.5" aria-label={site.name}>
-            <span
-              className={`display text-[1.25rem] tracking-[-0.03em] ${overHero ? "text-white" : ""}`}
-            >
-              {site.name}
-            </span>
-            <span
-              className={`deva hidden text-[0.9rem] sm:inline ${
-                overHero ? "text-white/70" : "text-secondary"
-              }`}
-            >
-              {site.nameDeva}
-            </span>
+          {/*
+            The lockup carries its own wordmark, so no text sits beside it.
+            "BHARAT" is drawn in dark, patterned letterforms — legible on paper,
+            lost against the hero photography — so over the hero it gets a light
+            plate rather than being recoloured. The padding is always present so
+            the mark keeps its position when the plate fades in and out.
+          */}
+          <Link
+            href="/"
+            className={`flex items-center rounded-xl px-2.5 py-1.5 transition-colors duration-300 ${
+              overHero ? "bg-paper/90 backdrop-blur-sm" : "bg-transparent"
+            }`}
+          >
+            <Image
+              src="/images/bm-logo.png"
+              alt={site.name}
+              width={500}
+              height={186}
+              priority
+              className="h-8 w-auto md:h-11"
+            />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">

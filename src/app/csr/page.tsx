@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { MediaFrame } from "@/components/media-frame";
 import { Reveal } from "@/components/reveal";
 import { Container, Section, SectionHead } from "@/components/section";
 import { csr } from "@/content/csr";
+import { albumCover, confluenceAlbums } from "@/content/photos";
 
 export const metadata: Metadata = {
   title: "CSR — Confluence",
@@ -60,6 +62,44 @@ export default function CsrPage() {
           </div>
         </Container>
       </Section>
+
+      {/* Confluence's own 2017 programme, from the photo archive. These four
+          predate the Mahotsav editions, so they sit here rather than there. */}
+      {confluenceAlbums.length ? (
+        <Section className="border-t border-hairline">
+          <Container>
+            <SectionHead
+              eyebrow="On the ground"
+              title="Where it started."
+              lede="Confluence's own events, photographed in 2017 — before the Mahotsav took the work abroad."
+              action={{ label: "The whole archive", href: "/gallery#archive" }}
+            />
+
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+              {confluenceAlbums.map((album, i) => (
+                <Reveal key={album.slug} delay={i * 70}>
+                  <Link href={`/gallery/${album.slug}`} className="group block">
+                    <div className="overflow-hidden rounded-[var(--radius-card)]">
+                      <div className="transition-transform duration-500 group-hover:scale-[1.03]">
+                        <MediaFrame
+                          media={albumCover(album)}
+                          ratio="4 / 5"
+                          sizes="(min-width: 768px) 25vw, 50vw"
+                        />
+                      </div>
+                    </div>
+
+                    <p className="mt-4 font-medium">{album.title}</p>
+                    <p className="mono-label mt-1.5 text-muted">
+                      {album.photos.length} photographs
+                    </p>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
     </>
   );
 }

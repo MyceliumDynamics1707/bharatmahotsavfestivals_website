@@ -5,6 +5,7 @@ import { MediaFrame } from "@/components/media-frame";
 import { Reveal } from "@/components/reveal";
 import { Container, Section } from "@/components/section";
 import { getEditions, placeOf } from "@/content/editions";
+import { albumForEdition } from "@/content/photos";
 
 export const metadata: Metadata = {
   title: "Editions",
@@ -32,7 +33,14 @@ export default async function EditionsPage() {
       <Section className="!pt-0">
         <Container>
           <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
-            {editions.map((edition, i) => (
+            {editions.map((edition, i) => {
+              const album = albumForEdition(edition.slug);
+              // The cover is already the card's lead image, so the strip below
+              // shows what else the edition holds rather than repeating it.
+              const preview =
+                album?.photos.filter((_, n) => n !== album.cover).slice(0, 4) ?? [];
+
+              return (
               <Reveal key={edition.slug} delay={(i % 2) * 80}>
                 <Link href={`/editions/${edition.slug}`} className="group block">
                   <div className="overflow-hidden rounded-[var(--radius-card)]">
@@ -44,6 +52,23 @@ export default async function EditionsPage() {
                       />
                     </div>
                   </div>
+
+                  {album && preview.length ? (
+                    <div className="mt-3 grid grid-cols-4 gap-3">
+                      {preview.map(([id]) => (
+                        <div
+                          key={id}
+                          className="overflow-hidden rounded-[10px] opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                        >
+                          <MediaFrame
+                            media={{ src: `drive:${id}`, alt: "" }}
+                            ratio="1 / 1"
+                            sizes="(min-width: 768px) 12vw, 24vw"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
 
                   <div className="mt-6 flex items-start justify-between gap-6">
                     <div>
@@ -64,7 +89,7 @@ export default async function EditionsPage() {
 
                   <dl
                     className={`flex flex-wrap gap-x-8 gap-y-2 ${
-                      edition.stats.length ? "mt-6 border-t border-hairline pt-5" : ""
+                      edition.stats.length || album ? "mt-6 border-t border-hairline pt-5" : ""
                     }`}
                   >
                     {edition.stats.map((stat) => (
@@ -73,10 +98,17 @@ export default async function EditionsPage() {
                         <dd className="text-sm tabular-nums">{stat.value}</dd>
                       </div>
                     ))}
+                    {album ? (
+                      <div className="flex items-baseline gap-2">
+                        <dt className="mono-label text-muted">Photographs</dt>
+                        <dd className="text-sm tabular-nums">{album.photos.length}</dd>
+                      </div>
+                    ) : null}
                   </dl>
                 </Link>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </Section>

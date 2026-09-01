@@ -1,10 +1,18 @@
 import Image from "next/image";
 import type { Media } from "@/content/types";
+import { driveFallback, driveSrcSet } from "@/lib/drive";
+
+/** Marks a source that lives in the client's Drive folder rather than /public. */
+const DRIVE = "drive:";
 
 /**
  * Renders a real image when `media.src` is set, and a labelled placeholder
  * frame when it isn't — so every image slot in the wireframe announces the
  * aspect ratio and subject it expects.
+ *
+ * A `drive:<id>` source is served straight from Google as a plain <img> with a
+ * srcset: routing it through next/image would make our server fetch and cache
+ * a copy, which is exactly what the Drive arrangement is meant to avoid.
  */
 export function MediaFrame({
   media,
@@ -22,6 +30,7 @@ export function MediaFrame({
   priority?: boolean;
 }) {
   const isInk = tone === "ink";
+  const driveId = media.src?.startsWith(DRIVE) ? media.src.slice(DRIVE.length) : null;
 
   return (
     <div
@@ -31,13 +40,29 @@ export function MediaFrame({
       // Exposed as a variable so callers can override the ratio per breakpoint.
       style={{ "--frame-ratio": ratio } as React.CSSProperties}
     >
-      {media.src ? (
+      {driveId ? (
+        // Deliberately not next/image — see the note above.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={driveFallback(driveId)}
+          srcSet={driveSrcSet(driveId)}
+          sizes={sizes}
+          alt={media.alt}
+          loading={priority ? "eager" : "lazy"}
+          referrerPolicy="no-referrer"
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+          style={{ objectPosition: media.focus }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : media.src ? (
         <Image
           src={media.src}
           alt={media.alt}
           fill
           sizes={sizes}
           priority={priority}
+          style={{ objectPosition: media.focus }}
           className="object-cover"
         />
       ) : (

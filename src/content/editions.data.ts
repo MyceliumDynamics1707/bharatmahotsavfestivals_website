@@ -1,4 +1,5 @@
 import type { Edition } from "./types";
+import { photoAlbums } from "./photos.data";
 
 /**
  * The seventeen editions listed in BHARAT MAHOTSAV EDITIONS.docx, newest first.
@@ -12,14 +13,15 @@ import type { Edition } from "./types";
  * document, so `locations`, `stats` and `blurb` are intentionally empty — the
  * components hide those blocks rather than showing invented numbers.
  *
- * Covers: New York 2023 and London 2023 use photographs that identify
- * themselves by a dated backdrop. Every other cover is a STAND-IN pulled from
- * bharatmahotsavfestivals.com — chosen for carrying no location giveaway, so
- * nothing claims to be somewhere it isn't, but not the edition's own
- * photography. The document notes the real archive is "available on the hard
- * drive in separate folders"; swap `src` per edition as those arrive.
+ * Covers below are the fallbacks. Ten editions now take their cover from the
+ * client's Drive archive instead — see `editions` at the foot of this file.
+ * The rest keep what they had: New York 2023 and London 2023 use photographs
+ * that identify themselves by a dated backdrop, and the remainder are STAND-INS
+ * pulled from bharatmahotsavfestivals.com — chosen for carrying no location
+ * giveaway, so nothing claims to be somewhere it isn't, but not the edition's
+ * own photography.
  */
-export const editions: Edition[] = [
+const listed: Edition[] = [
   {
     slug: "london-2025",
     year: "2025",
@@ -107,7 +109,9 @@ export const editions: Edition[] = [
     title: "Bharat Mahotsav",
     city: "Hollywood",
     country: "USA",
-    dates: "2022",
+    // The editions document gives only the year; the press document heads this
+    // section with the full dates.
+    dates: "10th – 12th November 2022",
     blurb: "Celebrating Azadi ka Amrit Mahotsav & 75th years of Indian Independence.",
     locations: [],
     stats: [],
@@ -189,7 +193,9 @@ export const editions: Edition[] = [
     // The document gives only "USA" for this entry — no city.
     city: "",
     country: "USA",
-    dates: "2020",
+    // The editions document gives only the year; the Drive archive files
+    // this event under its exact date.
+    dates: "9th February 2020",
     locations: [],
     stats: [],
     cover: {
@@ -205,7 +211,8 @@ export const editions: Edition[] = [
     title: "Santagiri To Khadigiri",
     city: "Delhi",
     country: "India",
-    dates: "2019",
+    // Exact date from the Drive archive's folder name.
+    dates: "19th December 2019",
     locations: [],
     stats: [],
     cover: {
@@ -237,7 +244,8 @@ export const editions: Edition[] = [
     title: "Bharat Mahotsav",
     city: "Dubai",
     country: "UAE",
-    dates: "2019",
+    // Exact date from the Drive archive's folder name.
+    dates: "11th November 2019",
     locations: [],
     stats: [],
     cover: {
@@ -253,7 +261,8 @@ export const editions: Edition[] = [
     title: "15th Pravasi Bharatiya Divas",
     city: "Varanasi",
     country: "India",
-    dates: "2019",
+    // Exact dates from the Drive archive's folder name.
+    dates: "19th – 20th January 2019",
     locations: [],
     stats: [],
     cover: {
@@ -269,7 +278,8 @@ export const editions: Edition[] = [
     title: "Bharat Conclave (1st)",
     city: "London",
     country: "United Kingdom",
-    dates: "2018",
+    // Exact dates from the Drive archive's folder name.
+    dates: "24th – 26th November 2018",
     locations: [],
     stats: [],
     cover: {
@@ -284,3 +294,20 @@ export const editions: Edition[] = [
 export function placeOf(edition: Edition) {
   return edition.city ? `${edition.city}, ${edition.country}` : edition.country;
 }
+
+/**
+ * The edition's own photography wins over the stand-in wherever the Drive
+ * archive holds an album for it. Keeping this as an override rather than
+ * editing `cover` in place means the fallback survives: if the archive moves,
+ * every edition still has a picture.
+ */
+export const editions: Edition[] = listed.map((edition) => {
+  const album = photoAlbums.find((a) => a.edition === edition.slug);
+  if (!album) return edition;
+
+  const [id] = album.photos[album.cover];
+  return {
+    ...edition,
+    cover: { src: `drive:${id}`, alt: `${edition.title} — ${placeOf(edition)}` },
+  };
+});

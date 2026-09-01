@@ -45,5 +45,6 @@ __MACOSX/
 ._*
 
 # Client source material (docx + original photography); carries its own git
-# repo, and nothing in the build reads from it.
-content/
+# repo, and nothing in the build reads from it. Anchored to the repo root —
+# a bare "content/" also matches src/content, which silently hid new files there.
+/content/

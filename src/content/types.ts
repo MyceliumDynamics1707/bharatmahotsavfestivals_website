@@ -11,6 +11,18 @@ export type Media = {
   alt: string;
   /** Shown inside the placeholder so empty slots are self-describing. */
   caption?: string;
+  /**
+   * CSS object-position, for frames that must not centre-crop — a group
+   * photograph cropped to a circle otherwise shows whoever stood in the middle.
+   */
+  focus?: string;
+  /**
+   * An exact square to cut out, for portraits taken from a group photograph.
+   * `x` and `side` are fractions of the image's width, `y` of its height, and
+   * `aspect` is width ÷ height. object-position cannot do this: on a 3:2 frame
+   * a square crop still shows almost the whole picture.
+   */
+  crop?: { x: number; y: number; side: number; aspect: number };
 };
 
 export type Location = {
@@ -52,6 +64,12 @@ export type Recipient = {
   name: string;
   /** Their standing. Absent where none has been supplied yet. */
   title?: string;
+  /**
+   * A portrait, where one has been supplied. None have yet: the archive holds
+   * award-presentation group photographs rather than portraits, so the honours
+   * roll shows monograms. <Avatar /> handles both.
+   */
+  photo?: Media;
 };
 
 export type Participant = {
@@ -63,6 +81,25 @@ export type Participant = {
   role: string;
   /** Airwalks opens its runway to both established labels and students. */
   track: "designer" | "student";
+};
+
+/** One photograph in the Drive archive: `[file id, width, height]`. */
+export type DrivePhoto = [id: string, width: number, height: number];
+
+/** One event's photographs, as filed in the client's Drive folder. */
+export type PhotoAlbum = {
+  slug: string;
+  /** Short label for the card, e.g. "London 2022". */
+  title: string;
+  /** The event's own name, as the festival gives it. */
+  event: string;
+  place: string;
+  dates: string;
+  /** Set where the album belongs to an edition, to link the two. */
+  edition?: string;
+  /** Index into `photos` of the frame that represents the album. */
+  cover: number;
+  photos: DrivePhoto[];
 };
 
 export type Album = {
@@ -81,6 +118,29 @@ export type PressPrint = {
   headline: string;
   date: string;
   url: string;
+};
+
+/** One scanned cutting or screengrab from PRESS BHARAT MAHOTSAV.docx. */
+export type PressClipping = {
+  src: string;
+  alt: string;
+  /** Named only where the masthead on the cutting is legible. */
+  outlet?: string;
+  /** Intrinsic size, so the grid can lay out before the image loads. */
+  width: number;
+  height: number;
+};
+
+/** The cuttings filed under one heading in the press document. */
+export type PressGroup = {
+  slug: string;
+  title: string;
+  /** Omitted where the press document names no place for the heading. */
+  place?: string;
+  dates?: string;
+  /** Set where the coverage belongs to an edition, to link the two. */
+  edition?: string;
+  clippings: PressClipping[];
 };
 
 export type PressVideo = {

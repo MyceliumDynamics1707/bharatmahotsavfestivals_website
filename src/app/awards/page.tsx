@@ -3,6 +3,7 @@ import { PageHero } from "@/components/page-hero";
 import { MediaFrame } from "@/components/media-frame";
 import { Reveal } from "@/components/reveal";
 import { Container, Section } from "@/components/section";
+import { Avatar } from "@/components/avatar";
 import { awardsIntro, recipients } from "@/content/awards";
 
 export const metadata: Metadata = {
@@ -53,11 +54,14 @@ export default function AwardsPage() {
           <ol className="mt-12 border-t border-hairline">
             {recipients.map((recipient, i) => (
               <Reveal key={recipient.name} delay={Math.min(i, 8) * 40} as="li">
-                <div className="grid gap-2 border-b border-hairline py-7 md:grid-cols-12 md:items-baseline md:gap-6">
+                <div className="grid gap-2 border-b border-hairline py-7 md:grid-cols-12 md:items-center md:gap-6">
                   <span className="mono-label text-marigold md:col-span-1">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="display text-[1.5rem] md:col-span-5">{recipient.name}</h3>
+                  <div className="flex items-center gap-4 md:col-span-5">
+                    <Avatar name={recipient.name} photo={recipient.photo} size={52} accent="marigold" />
+                    <h3 className="display text-[1.5rem]">{recipient.name}</h3>
+                  </div>
                   {recipient.title ? (
                     <p className="text-[0.9375rem] leading-snug text-secondary md:col-span-6">
                       {recipient.title}
