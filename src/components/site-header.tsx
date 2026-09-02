@@ -33,34 +33,47 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {/*
+        Over the hero the bar has no surface of its own, and the logo is a
+        transparent PNG whose "BHARAT" is drawn in dark letterforms. Rather than
+        box the mark in a plate, the whole top edge gets a soft scrim: it reads
+        as depth in the photograph, not as a container, and it lifts the white
+        nav links at the same time.
+      */}
       <div
-        className={`transition-colors duration-300 ${
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/45 via-ink/20 to-transparent transition-opacity duration-500 md:h-36 ${
+          overHero ? "opacity-100" : "opacity-0"
+        }`}
+      />
+
+      <div
+        className={`relative transition-colors duration-300 ${
           scrolled || open
             ? "border-b border-hairline bg-paper/85 backdrop-blur-xl"
             : "border-b border-transparent"
         }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-6 px-6 md:h-20 md:px-10">
-          {/*
-            The lockup carries its own wordmark, so no text sits beside it.
-            "BHARAT" is drawn in dark, patterned letterforms — legible on paper,
-            lost against the hero photography — so over the hero it gets a light
-            plate rather than being recoloured. The padding is always present so
-            the mark keeps its position when the plate fades in and out.
-          */}
-          <Link
-            href="/"
-            className={`flex items-center rounded-xl px-2.5 py-1.5 transition-colors duration-300 ${
-              overHero ? "bg-paper/90 backdrop-blur-sm" : "bg-transparent"
-            }`}
-          >
+          {/* The lockup carries its own wordmark, so no text sits beside it. */}
+          <Link href="/" className="flex items-center">
+            {/*
+              "BHARAT" is drawn in dark letterforms, so over photography it
+              needs separation from behind, not a surface underneath: a tight
+              white halo traces the glyphs and leaves the artwork untouched. A
+              dark shadow would do nothing here — the letters are dark already.
+            */}
             <Image
               src="/images/bm-logo.png"
               alt={site.name}
               width={500}
               height={186}
               priority
-              className="h-8 w-auto md:h-11"
+              className={`h-8 w-auto transition-[filter] duration-500 md:h-11 ${
+                overHero
+                  ? "[filter:drop-shadow(0_0_1px_rgba(255,255,255,0.95))_drop-shadow(0_0_6px_rgba(255,255,255,0.55))]"
+                  : ""
+              }`}
             />
           </Link>
 

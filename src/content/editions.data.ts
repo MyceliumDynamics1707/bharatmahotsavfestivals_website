@@ -23,6 +23,51 @@ import { photoAlbums } from "./photos.data";
  */
 const listed: Edition[] = [
   {
+    slug: "london-2026",
+    year: "2026",
+    series: "",
+    // Named as the client gave it. No festival-document entry exists for this
+    // edition yet, so the strand and exact dates are left blank rather than
+    // carried over from 2025 on the assumption they repeat.
+    title: "Bharat Mahotsav – 11th Edition",
+    city: "London",
+    country: "United Kingdom",
+    dates: "2026",
+    // Every venue here is named by the photo archive's own folder names.
+    locations: [
+      {
+        name: "Airwalks",
+        venue: "The Washington Mayfair Hotel",
+        city: "London",
+        dates: "2026",
+      },
+      {
+        name: "Bharat Connect",
+        venue: "The Washington Mayfair Hotel",
+        city: "London",
+        dates: "2026",
+      },
+      {
+        name: "Bharat Gaurav Sanman",
+        venue: "House of Lords, Palace of Westminster",
+        city: "London",
+        dates: "2026",
+      },
+      {
+        name: "Ramagya — cultural programme",
+        venue: "The Nehru Centre",
+        city: "London",
+        dates: "2026",
+      },
+    ],
+    stats: [],
+    cover: {
+      // Replaced at the foot of this file by the edition's own photography.
+      src: "/images/guildhall-reception.webp",
+      alt: "Bharat Mahotsav reception",
+    },
+  },
+  {
     slug: "london-2025",
     year: "2025",
     series: "Swadeshi Connect",

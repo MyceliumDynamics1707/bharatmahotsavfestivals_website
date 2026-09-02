@@ -46,7 +46,34 @@ export default async function AlbumPage({ params }: Params) {
 
       <Section className="!pt-0">
         <Container>
-          <PhotoGrid photos={album.photos} label={`${album.event}, ${album.place}`} />
+          {album.sections ? (
+            /* The Drive folder groups this event by venue, so the page does too.
+               Each run keeps its own viewer, which reads better than paging
+               through two unrelated venues in one sequence. */
+            album.sections.map((section, i) => {
+              const start = album.sections!
+                .slice(0, i)
+                .reduce((n, s) => n + s.count, 0);
+
+              return (
+                <section key={section.title} className="pt-14 first:pt-0">
+                  <div className="mb-8 flex flex-col gap-3 border-t border-hairline pt-7 md:flex-row md:items-baseline md:justify-between">
+                    <h2 className="display text-[clamp(1.5rem,3vw,2.1rem)]">{section.title}</h2>
+                    <p className="mono-label shrink-0 text-muted">
+                      {section.count} {section.count === 1 ? "photograph" : "photographs"}
+                    </p>
+                  </div>
+
+                  <PhotoGrid
+                    photos={album.photos.slice(start, start + section.count)}
+                    label={`${section.title}, ${album.place}`}
+                  />
+                </section>
+              );
+            })
+          ) : (
+            <PhotoGrid photos={album.photos} label={`${album.event}, ${album.place}`} />
+          )}
 
           {album.edition ? (
             <Link

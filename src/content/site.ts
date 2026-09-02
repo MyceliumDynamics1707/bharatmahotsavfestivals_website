@@ -7,8 +7,7 @@ export const site = {
     "A landmark celebration of UK–India partnership — business, culture and heritage, brought together under one roof.",
   about:
     "Bharat Mahotsav is a global platform that brings India to the world, and the world closer to India. Rooted in the spirit of One India, it celebrates the diversity and strength of the nation across business, heritage, art, culture, fashion and innovation.",
-  // TODO: real contact details not supplied in the client documents.
-  email: "info@bharatmahotsavfestivals.com",
+  email: "cr@bharatmahotsav.net",
   address: "London, United Kingdom",
 };
 
@@ -25,6 +24,8 @@ export const nav = [
   { label: "Editions", href: "/editions", anchor: "#editions" },
   { label: "Airwalks", href: "/airwalks", anchor: "#airwalks" },
   { label: "Awards", href: "/awards", anchor: "#awards" },
+  // No home-page section for this one, so the home nav navigates rather than scrolls.
+  { label: "Guests", href: "/guests", anchor: "/guests" },
   { label: "Gallery", href: "/gallery", anchor: "#gallery" },
   { label: "Press", href: "/press", anchor: "#press" },
   { label: "Team", href: "/team", anchor: "#team" },
@@ -38,6 +39,7 @@ export const footerNav = [
       { label: "Editions", href: "/editions" },
       { label: "Airwalks", href: "/airwalks" },
       { label: "Bharat Gaurav Samman", href: "/awards" },
+      { label: "Honorary Guests", href: "/guests" },
     ],
   },
   {

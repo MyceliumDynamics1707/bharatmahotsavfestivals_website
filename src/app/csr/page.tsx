@@ -100,6 +100,35 @@ export default function CsrPage() {
           </Container>
         </Section>
       ) : null}
+
+      {/* Confluence is a separate organisation with its own site. */}
+      <Section className="border-t border-hairline !py-14 md:!py-16">
+        <Container>
+          <a
+            href={csr.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="group flex flex-wrap items-baseline justify-between gap-4"
+          >
+            <span>
+              <span className="mono-label text-secondary">Confluence</span>
+              <span className="display mt-3 block text-[clamp(1.4rem,3.4vw,2.1rem)]">
+                Visit confluencengo.com
+              </span>
+              <span className="mt-3 block max-w-xl text-[0.9375rem] leading-relaxed text-secondary">
+                The full programme, current projects and ways to support the work.
+              </span>
+            </span>
+            <span
+              className="text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink"
+              aria-hidden
+            >
+              ↗
+            </span>
+          </a>
+        </Container>
+      </Section>
+
     </>
   );
 }

@@ -64,7 +64,7 @@ export function EditionsLedger({ editions }: { editions: Edition[] }) {
             }`}
           >
             {current.locations.map((location) => (
-              <li key={location.venue} className="flex items-baseline justify-between gap-4 text-sm">
+              <li key={location.name} className="flex items-baseline justify-between gap-4 text-sm">
                 <span className="text-white/80">{location.venue}</span>
                 <span className="mono-label shrink-0 text-white/35">{location.dates}</span>
               </li>

@@ -5,6 +5,20 @@ export { photoAlbums };
 
 export const photoCount = photoAlbums.reduce((n, album) => n + album.photos.length, 0);
 
+/*
+ * Section counts partition `photos`, so a mismatch would silently drop frames
+ * off the end of an album. Fail the build instead.
+ */
+for (const album of photoAlbums) {
+  if (!album.sections) continue;
+  const counted = album.sections.reduce((n, s) => n + s.count, 0);
+  if (counted !== album.photos.length) {
+    throw new Error(
+      `Album "${album.slug}": sections cover ${counted} photos but the album holds ${album.photos.length}.`,
+    );
+  }
+}
+
 export function albumBySlug(slug: string): PhotoAlbum | undefined {
   return photoAlbums.find((album) => album.slug === slug);
 }

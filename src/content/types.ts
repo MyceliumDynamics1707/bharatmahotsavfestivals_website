@@ -65,9 +65,9 @@ export type Recipient = {
   /** Their standing. Absent where none has been supplied yet. */
   title?: string;
   /**
-   * A portrait, where one has been supplied. None have yet: the archive holds
-   * award-presentation group photographs rather than portraits, so the honours
-   * roll shows monograms. <Avatar /> handles both.
+   * A portrait. All sixteen have one now, but several are cut from group
+   * photographs and carry a `crop`; <Avatar /> falls back to a monogram if a
+   * future entry arrives without a picture.
    */
   photo?: Media;
 };
@@ -86,6 +86,13 @@ export type Participant = {
 /** One photograph in the Drive archive: `[file id, width, height]`. */
 export type DrivePhoto = [id: string, width: number, height: number];
 
+/**
+ * A named group inside an album, mirroring the Drive folder the frames came
+ * from. `count` partitions `photos` in order, so there is one list of frames
+ * rather than two that could drift apart.
+ */
+export type PhotoAlbumSection = { title: string; count: number };
+
 /** One event's photographs, as filed in the client's Drive folder. */
 export type PhotoAlbum = {
   slug: string;
@@ -100,6 +107,8 @@ export type PhotoAlbum = {
   /** Index into `photos` of the frame that represents the album. */
   cover: number;
   photos: DrivePhoto[];
+  /** Set where the Drive folder groups the event by venue or strand. */
+  sections?: PhotoAlbumSection[];
 };
 
 export type Album = {
@@ -155,6 +164,17 @@ export type PressVideo = {
    * host, so the page needs no third-party request until someone presses play.
    */
   poster?: Media;
+};
+
+/**
+ * An honorary guest of the festival — a distinct list from the Bharat Gaurav
+ * Samman recipients, though a few people appear on both.
+ */
+export type Guest = {
+  name: string;
+  /** Absent where no designation is on record; the card omits the line. */
+  role?: string;
+  photo: Media;
 };
 
 export type Person = {

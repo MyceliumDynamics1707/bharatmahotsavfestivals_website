@@ -54,8 +54,18 @@ const headshot = (
  */
 export const recipients: Recipient[] = [
   {
+    name: "Dhyaneshwar Mulay",
+    title: "Author & Former High Commissioner of India to Maldives",
+    photo: headshot("1wWTRIf2K5m4USuMycDNY-MpIZ_4G8qcY", "Dhyaneshwar Mulay", {
+      x: 0.2217, y: 0.0, side: 0.7783, aspect: 0.78,
+    }),
+  },
+  {
     name: "Amruta Fadnavis",
     title: "Indian Banker, Professional Playback Singer & Social Activist",
+    // Cropped from a presentation photograph on the festival's own site; the
+    // file in /public is already square, so no crop box is needed here.
+    photo: { src: "/images/honouree-amruta-fadnavis.webp", alt: "Amruta Fadnavis" },
   },
   {
     name: "Kalli Purie",
@@ -64,7 +74,11 @@ export const recipients: Recipient[] = [
       x: 0.452, y: 0.212, side: 0.115, aspect: 1.333,
     }),
   },
-  { name: "Sandhya Purecha", title: "Author & Dancer" },
+  {
+    name: "Sandhya Purecha",
+    title: "Author & Dancer",
+    photo: { src: "/images/honouree-sandhya-purecha.webp", alt: "Sandhya Purecha" },
+  },
   {
     name: "HH Lakshyaraj Singh Mewar",
     title: "Indian royal, businessman & philanthropist from Udaipur, Rajasthan",
@@ -81,23 +95,16 @@ export const recipients: Recipient[] = [
     }),
   },
   {
-    name: "Samir Modi",
-    title: "Executive Director of Godfrey Phillips India",
-    photo: headshot("1KM_WtHklCSKFn1brhekUddeV_dgK-rBg", "Samir Modi", {
-      x: 0.1224, y: 0.0346, side: 0.5645, aspect: 0.669,
-    }),
-  },
-  {
     name: "Dr. Amit Dubey",
     photo: headshot("1VkXMnxPqCh6hc9F3w0kAIS78gZ2m2z2m", "Dr. Amit Dubey", {
       x: 0.3907, y: 0.02, side: 0.372, aspect: 1.496,
     }),
   },
   {
-    name: "Dhyaneshwar Mulay",
-    title: "Author & Former High Commissioner of India to Maldives",
-    photo: headshot("1wWTRIf2K5m4USuMycDNY-MpIZ_4G8qcY", "Dhyaneshwar Mulay", {
-      x: 0.2217, y: 0.0, side: 0.7783, aspect: 0.78,
+    name: "Samir Modi",
+    title: "Executive Director of Godfrey Phillips India",
+    photo: headshot("1KM_WtHklCSKFn1brhekUddeV_dgK-rBg", "Samir Modi", {
+      x: 0.1224, y: 0.0346, side: 0.5645, aspect: 0.669,
     }),
   },
   {
@@ -154,5 +161,11 @@ export const recipients: Recipient[] = [
     photo: portrait("1bu9OrN7VATbbopQbZYkJxSGA5wV3uOF5", "Sandeep Marwah", {
       x: 0.361, y: 0.102, side: 0.136, aspect: 1.499,
     }),
+  },
+  {
+    // Also an honorary guest; the same square portrait serves both lists.
+    name: "Sathya Sindhujha",
+    title: "Founder of Chakrasiddh",
+    photo: { src: "/images/guests/sathya-sindhujha.webp", alt: "Sathya Sindhujha" },
   },
 ];

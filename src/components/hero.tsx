@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Container } from "./section";
+import { driveFallback, driveSrcSet } from "@/lib/drive";
 import { site } from "@/content/site";
 import { heroSlides, HERO_SLIDE_SECONDS } from "@/content/hero";
 import type { Edition } from "@/content/types";
@@ -11,6 +12,44 @@ import type { Edition } from "@/content/types";
  * Deliberately a server component with no JavaScript — the whole effect is CSS,
  * so it cannot be stalled by the main thread and ships nothing to the client.
  */
+const DRIVE = "drive:";
+
+/**
+ * One slide's picture. A `drive:` source is served straight from Google as a
+ * plain <img>, the same arrangement the photo archive uses — next/image would
+ * make our own server fetch and cache a copy.
+ */
+function Slide({ src, alt, lead }: { src: string; alt: string; lead: boolean }) {
+  if (!src.startsWith(DRIVE)) {
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority={lead}
+        sizes="100vw"
+        className="object-cover"
+      />
+    );
+  }
+
+  const id = src.slice(DRIVE.length);
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={driveFallback(id)}
+      srcSet={driveSrcSet(id)}
+      sizes="100vw"
+      alt={alt}
+      loading={lead ? "eager" : "lazy"}
+      fetchPriority={lead ? "high" : undefined}
+      referrerPolicy="no-referrer"
+      decoding="async"
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
+
 export function Hero({ latest }: { latest: Edition }) {
   const count = heroSlides.length;
   const cycle = count * HERO_SLIDE_SECONDS;
@@ -66,15 +105,8 @@ export function Hero({ latest }: { latest: Edition }) {
           className="hero-base absolute inset-0"
           style={{ "--hero-cycle": `${cycle}s` } as React.CSSProperties}
         >
-          <Image
-            src={heroSlides[0].src!}
-            alt={heroSlides[0].alt}
-            fill
-            // The floor image is the LCP element on every visit.
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          {/* The floor image is the LCP element on every visit. */}
+          <Slide src={heroSlides[0].src!} alt={heroSlides[0].alt} lead />
         </div>
 
         {heroSlides.slice(1).map((slide, i) => (
@@ -88,7 +120,7 @@ export function Hero({ latest }: { latest: Edition }) {
               } as React.CSSProperties
             }
           >
-            <Image src={slide.src!} alt="" aria-hidden fill sizes="100vw" className="object-cover" />
+            <Slide src={slide.src!} alt="" lead={false} />
           </div>
         ))}
       </div>

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { MediaFrame } from "@/components/media-frame";
 import { Reveal } from "@/components/reveal";
 import { Container, Section } from "@/components/section";
 import { Avatar } from "@/components/avatar";
 import { awardsIntro, recipients } from "@/content/awards";
+import { guests } from "@/content/guests";
 
 export const metadata: Metadata = {
   title: "Bharat Gaurav Samman",
@@ -79,6 +81,32 @@ export default function AwardsPage() {
           </Reveal>
         </Container>
       </Section>
+
+      {/* The guests are a separate honour, on their own page. */}
+      {guests.length ? (
+        <Section className="border-t border-hairline !py-14 md:!py-16">
+          <Container>
+            <Link
+              href="/guests"
+              className="group flex flex-wrap items-baseline justify-between gap-4"
+            >
+              <span>
+                <span className="mono-label text-secondary">Honorary guests</span>
+                <span className="display mt-3 block text-[clamp(1.4rem,3.4vw,2.1rem)]">
+                  {guests.length} guests of honour the festival has hosted
+                </span>
+              </span>
+              <span
+                className="text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink"
+                aria-hidden
+              >
+                →
+              </span>
+            </Link>
+          </Container>
+        </Section>
+      ) : null}
+
     </>
   );
 }

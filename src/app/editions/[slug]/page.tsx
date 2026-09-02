@@ -69,7 +69,7 @@ export default async function EditionPage({ params }: Params) {
 
           <ol className="border-t border-hairline">
             {edition.locations.map((location, i) => (
-              <Reveal key={location.venue} delay={i * 60} as="li">
+              <Reveal key={location.name} delay={i * 60} as="li">
                 <div className="grid gap-4 border-b border-hairline py-7 md:grid-cols-12 md:items-baseline">
                   <span className="mono-label text-muted md:col-span-1">
                     {String(i + 1).padStart(2, "0")}

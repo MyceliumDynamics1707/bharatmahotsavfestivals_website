@@ -5,6 +5,8 @@
  */
 export const csr = {
   partner: "Confluence",
+  /** Confluence runs its own site; the CSR page sends people there. */
+  href: "https://confluencengo.com",
   title: "CSR — Confluence",
   lede:
     "Confluence bridges the gap between art, artisans and everyday people — making art more accessible, meaningful and distinctive while preserving India's rich artistic and cultural heritage.",
