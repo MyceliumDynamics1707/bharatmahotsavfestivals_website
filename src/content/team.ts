@@ -15,7 +15,7 @@ export const boards: Board[] = [
     members: [
       {
         name: "Dr. Amitabh Shrivastav",
-        role: "Founder",
+        role: "Founder, Bharat Mahotsav",
         organisation:
           "Visual Artist · Principal Art Consultant, The Art Kommune · Visiting Professor, School of Planning & Architecture, Delhi",
         bio: [

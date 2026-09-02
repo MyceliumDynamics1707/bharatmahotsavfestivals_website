@@ -278,7 +278,7 @@ export default async function Home() {
                       <Avatar name={member.name} photo={member.photo} size={52} />
                       <h3 className="display text-[1.4rem]">{member.name}</h3>
                     </div>
-                    <p className="mt-4 text-sm leading-relaxed text-secondary">{member.role}</p>
+                    <p className="mt-4 text-base leading-relaxed text-secondary">{member.role}</p>
                   </div>
                   <p className="mono-label text-muted">{member.organisation ?? ""}</p>
                 </Link>

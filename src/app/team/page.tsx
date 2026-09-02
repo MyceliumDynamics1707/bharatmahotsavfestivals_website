@@ -41,7 +41,7 @@ export default function TeamPage() {
                       <h2 className="display text-[clamp(1.9rem,4.4vw,2.8rem)]">{member.name}</h2>
                     </Reveal>
                     <Reveal delay={100}>
-                      <p className="mono-label mt-3 text-indigo">{member.role}</p>
+                      <p className="mono-label mt-3 text-[0.875rem] text-indigo">{member.role}</p>
                     </Reveal>
                     {member.organisation ? (
                       <Reveal delay={130}>
