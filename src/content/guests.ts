@@ -15,7 +15,7 @@ import type { Guest } from "./types";
  *        Rashida Rajkotwala.
  *   In:  HH Lakshyaraj Singh Mewar and Dr. Amit Dubey, whose portraits come
  *        from the same frames the honours roll uses, and Saurabh Gupta and
- *        Sathya Sindhujha and Khushwinder Singh, supplied directly.
+ *        Sathya Sindhujha and Dr. Khushwinder Singh, supplied directly.
  *
  * Names are set in sentence case; the source page shouts most of them. Roles
  * are reproduced as written, including the source's own abbreviations.
@@ -113,9 +113,9 @@ export const guests: Guest[] = [
     photo: { src: "/images/guests/eric-l-adams.webp", alt: "Mayor Eric L. Adams" },
   },
   {
-    name: "Khushwinder Singh",
+    name: "Dr. Khushwinder Singh",
     role: "CEO of MGC",
-    photo: { src: "/images/guests/khushwinder-singh.webp", alt: "Khushwinder Singh" },
+    photo: { src: "/images/guests/khushwinder-singh.webp", alt: "Dr. Khushwinder Singh" },
   },
   {
     name: "Saurabh Gupta",

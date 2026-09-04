@@ -76,9 +76,9 @@ export const recipients: Recipient[] = [
   },
   {
     // Also an honorary guest; the same square portrait serves both lists.
-    name: "Khushwinder Singh",
+    name: "Dr. Khushwinder Singh",
     title: "CEO of MGC",
-    photo: { src: "/images/guests/khushwinder-singh.webp", alt: "Khushwinder Singh" },
+    photo: { src: "/images/guests/khushwinder-singh.webp", alt: "Dr. Khushwinder Singh" },
   },
   {
     name: "Sandhya Purecha",
