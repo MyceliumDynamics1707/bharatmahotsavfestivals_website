@@ -24,7 +24,7 @@ export const counters: Counter[] = [
     note: [...countries].join(" · "),
   },
   {
-    label: "Bharat Gaurav Samman honourees",
+    label: "Bharat Gaurav Sanman honourees",
     value: recipients.length,
     note: "Changemakers of distinction",
   },

@@ -51,7 +51,6 @@ export const participants: Participant[] = [
     role: "Fashion Designer",
     track: "designer",
   },
-  { name: "Lucilia Fernandez", label: "Lucilia Couture", role: "Fashion Designer", track: "designer" },
   { name: "Arun & John",
     photo: { src: "/images/designer-mehraab-couture.webp", alt: "Mehraab Couture on the runway" }, label: "Mehraab Couture", role: "Fashion Designers", track: "designer" },
   { name: "Angela Parkinson",

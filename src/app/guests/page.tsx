@@ -56,7 +56,7 @@ export default function GuestsPage() {
           <Link href="/awards" className="group flex flex-col gap-3">
             <span className="mono-label text-white/40">A separate honour</span>
             <span className="display flex items-center gap-4 text-[clamp(1.8rem,5vw,3rem)]">
-              Bharat Gaurav Samman
+              Bharat Gaurav Sanman
               <span
                 className="text-white/40 transition-transform duration-300 group-hover:translate-x-2"
                 aria-hidden
@@ -65,7 +65,7 @@ export default function GuestsPage() {
               </span>
             </span>
             <span className="max-w-xl text-sm leading-relaxed text-white/50">
-              The Samman is the festival&rsquo;s own award, presented to changemakers of
+              The Sanman is the festival&rsquo;s own award, presented to changemakers of
               distinction. Guests of honour are hosted at an edition; a few names appear on
               both lists.
             </span>

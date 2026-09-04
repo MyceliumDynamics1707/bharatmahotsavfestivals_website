@@ -21,12 +21,12 @@ export const programmes: Programme[] = [
   {
     slug: "bharat-gaurav-samman",
     abbr: "BGS",
-    name: "Bharat Gaurav Samman",
+    name: "Bharat Gaurav Sanman",
     tagline: "The honours",
     blurb:
       "Recognising individuals of substance whose excellence has made a positive impact on society. Recipients are presented before a gathering of global elites, in a felicitation befitting their achievements.",
     href: "/awards",
-    image: { src: "/images/samman-presentation.webp", alt: "Bharat Gaurav Samman presented on stage" },
+    image: { src: "/images/samman-presentation.webp", alt: "Bharat Gaurav Sanman presented on stage" },
     honours: true,
   },
   {

@@ -9,7 +9,7 @@ import { awardsIntro, recipients } from "@/content/awards";
 import { guests } from "@/content/guests";
 
 export const metadata: Metadata = {
-  title: "Bharat Gaurav Samman",
+  title: "Bharat Gaurav Sanman",
   description: awardsIntro.quote,
 };
 
@@ -37,7 +37,7 @@ export default function AwardsPage() {
               <MediaFrame
                 media={{
                   src: "/images/samman-recipients-stage.webp",
-                  alt: "Bharat Gaurav Samman recipients on stage",
+                  alt: "Bharat Gaurav Sanman recipients on stage",
                 }}
                 ratio="16 / 9"
                 sizes="100vw"

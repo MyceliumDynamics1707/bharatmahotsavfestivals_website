@@ -38,7 +38,7 @@ export const footerNav = [
       { label: "About", href: "/about" },
       { label: "Editions", href: "/editions" },
       { label: "Airwalks", href: "/airwalks" },
-      { label: "Bharat Gaurav Samman", href: "/awards" },
+      { label: "Bharat Gaurav Sanman", href: "/awards" },
       { label: "Honorary Guests", href: "/guests" },
     ],
   },

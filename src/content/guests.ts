@@ -4,7 +4,7 @@ import type { Guest } from "./types";
  * The honorary guests listed on bharatmahotsavfestivals.com/our-honory-guests-1,
  * in the order that page gives them.
  *
- * These are guests of the festival, NOT Bharat Gaurav Samman recipients — the
+ * These are guests of the festival, NOT Bharat Gaurav Sanman recipients — the
  * two lists overlap by six names (Sandhya Purecha, Dnyaneshwar Mulay, Kalli
  * Purie, Vijay Mehta, HH Lakshyaraj Singh Mewar and Dr. Amit Dubey) but they
  * are different honours and are shown separately.
@@ -15,7 +15,7 @@ import type { Guest } from "./types";
  *        Rashida Rajkotwala.
  *   In:  HH Lakshyaraj Singh Mewar and Dr. Amit Dubey, whose portraits come
  *        from the same frames the honours roll uses, and Saurabh Gupta and
- *        Sathya Sindhujha, supplied directly.
+ *        Sathya Sindhujha and Khushwinder Singh, supplied directly.
  *
  * Names are set in sentence case; the source page shouts most of them. Roles
  * are reproduced as written, including the source's own abbreviations.
@@ -111,6 +111,11 @@ export const guests: Guest[] = [
     name: "Mayor Eric L. Adams",
     role: "110th Mayor of New York City",
     photo: { src: "/images/guests/eric-l-adams.webp", alt: "Mayor Eric L. Adams" },
+  },
+  {
+    name: "Khushwinder Singh",
+    role: "CEO of MGC",
+    photo: { src: "/images/guests/khushwinder-singh.webp", alt: "Khushwinder Singh" },
   },
   {
     name: "Saurabh Gupta",

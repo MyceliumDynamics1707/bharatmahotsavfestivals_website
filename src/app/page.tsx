@@ -421,7 +421,7 @@ export default async function Home() {
           </Reveal>
           <Reveal delay={120}>
             <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-secondary">
-              For exhibiting, partnership, press accreditation or Bharat Gaurav Samman nominations,
+              For exhibiting, partnership, press accreditation or Bharat Gaurav Sanman nominations,
               write to us and say which edition you have in mind.
             </p>
           </Reveal>

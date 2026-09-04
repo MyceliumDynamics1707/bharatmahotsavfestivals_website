@@ -1,11 +1,11 @@
 import type { Recipient } from "./types";
 
 export const awardsIntro = {
-  title: "Bharat Gaurav Samman",
+  title: "Bharat Gaurav Sanman",
   quote:
     "Recognizing individuals of substance whose excellence has made a positive impact on society.",
   blurb:
-    "The Bharat Gaurav Samman honours changemakers of distinction — voices whose contribution to society, culture and enterprise has left an indelible mark. Recipients are presented before a gathering of global elites, and networked amongst peers of equal standing, in a felicitation befitting their achievements.",
+    "The Bharat Gaurav Sanman honours changemakers of distinction — voices whose contribution to society, culture and enterprise has left an indelible mark. Recipients are presented before a gathering of global elites, and networked amongst peers of equal standing, in a felicitation befitting their achievements.",
 };
 
 /**
@@ -26,7 +26,7 @@ const portrait = (
   crop: { x: number; y: number; side: number; aspect: number },
 ) => ({
   src: `drive:${id}`,
-  alt: `${name} receiving the Bharat Gaurav Samman`,
+  alt: `${name} receiving the Bharat Gaurav Sanman`,
   crop,
 });
 
@@ -73,6 +73,12 @@ export const recipients: Recipient[] = [
     photo: portrait("1g8G6-mZ-47prBUh7tLl88DMiZkqdtM8A", "Kalli Purie", {
       x: 0.452, y: 0.212, side: 0.115, aspect: 1.333,
     }),
+  },
+  {
+    // Also an honorary guest; the same square portrait serves both lists.
+    name: "Khushwinder Singh",
+    title: "CEO of MGC",
+    photo: { src: "/images/guests/khushwinder-singh.webp", alt: "Khushwinder Singh" },
   },
   {
     name: "Sandhya Purecha",

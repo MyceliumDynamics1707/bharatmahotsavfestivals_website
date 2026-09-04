@@ -168,7 +168,7 @@ export type PressVideo = {
 
 /**
  * An honorary guest of the festival — a distinct list from the Bharat Gaurav
- * Samman recipients, though a few people appear on both.
+ * Sanman recipients, though a few people appear on both.
  */
 export type Guest = {
   name: string;

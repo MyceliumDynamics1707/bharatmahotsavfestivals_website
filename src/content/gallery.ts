@@ -38,9 +38,9 @@ const albumSource = [
     edition: "Across editions",
     kind: "photo" as const,
     images: [
-      img("samman-recipients-stage", "Bharat Gaurav Samman recipients on stage"),
+      img("samman-recipients-stage", "Bharat Gaurav Sanman recipients on stage"),
       img("honours-presentation", "Honours presentation at a festival reception"),
-      img("samman-presentation", "Samman presented before the gathering"),
+      img("samman-presentation", "Sanman presented before the gathering"),
       img("london-2023-honours", "Honours presentation, Bharat Mahotsav London"),
       img("award-group-red", "Recipients with their citations"),
       img("dignitaries-portrait", "Dignitaries at the festival"),
