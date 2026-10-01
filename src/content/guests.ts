@@ -40,7 +40,7 @@ export const guests: Guest[] = [
   },
   {
     name: "Ms. Sandhya Purecha",
-    role: "The Chairperson Sangeet Natak Akademi Govt. of India",
+    role: "The Chairperson Sangeet Natak Academy Govt. of India",
     photo: { src: "/images/guests/sandhya-purecha.webp", alt: "Ms. Sandhya Purecha" },
   },
   {
@@ -64,7 +64,7 @@ export const guests: Guest[] = [
   },
   {
     name: "Dr. Dnyaneshwar Mulay",
-    role: "Indian career diplomat, urrent - Member of the National Human Rights Commission in India. former secretary of the Ministry of External Affairs and General Consul New York",
+    role: "Indian career diplomat, current Member of the National Human Rights Commission in India, former Secretary of the Ministry of External Affairs and Consul General in New York",
     photo: { src: "/images/guests/dnyaneshwar-mulay.webp", alt: "Dr. Dnyaneshwar Mulay" },
   },
   {
@@ -89,7 +89,7 @@ export const guests: Guest[] = [
   },
   {
     name: "Dr. Mohd. Amin",
-    role: "Advisor",
+    role: "Former Joint Director and Chief of Protocol at the Election Commission of India",
     photo: { src: "/images/guests/mohd-amin.webp", alt: "Dr. Mohd. Amin" },
   },
   {
@@ -98,9 +98,9 @@ export const guests: Guest[] = [
     photo: { src: "/images/guests/jyotsna-suri.webp", alt: "Dr. Jyotsna Suri" },
   },
   {
-    name: "Dr. Narinder Dhrur Batra",
-    role: "ember International Olympic Committee from 2019 to 2022. President International Hockey Federation from 2016 to 2022. President Indian Olympic Association from 2017 to 2022. President Commonwealth Games Association of India from 2017 to 2022",
-    photo: { src: "/images/guests/narinder-dhrur-batra.webp", alt: "Dr. Narinder Dhrur Batra" },
+    name: "Dr. Narinder Dhruv Batra",
+    role: "Former Indian Hockey Federation (FIH) President & former President of the Indian Olympic Association (IOA)",
+    photo: { src: "/images/guests/narinder-dhruv-batra.webp", alt: "Dr. Narinder Dhruv Batra" },
   },
   {
     name: "Ms. Manju Gaur",
