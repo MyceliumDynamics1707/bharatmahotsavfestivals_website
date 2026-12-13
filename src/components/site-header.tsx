@@ -82,7 +82,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={isHome ? item.anchor : item.href}
-                className={`rounded-full px-3.5 py-2 text-[0.875rem] transition-colors ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-[0.875rem] transition-colors xl:px-3.5 ${
                   overHero
                     ? "text-white/80 hover:bg-white/10 hover:text-white"
                     : "text-secondary hover:bg-ink/[0.05] hover:text-ink"
@@ -96,7 +96,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <Link
               href="/#contact"
-              className={`hidden rounded-full px-5 py-2.5 text-sm font-medium transition-colors sm:inline-flex ${
+              className={`hidden whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-colors sm:inline-flex ${
                 overHero
                   ? "bg-white text-ink hover:bg-white/85"
                   : "bg-ink text-white hover:bg-indigo"

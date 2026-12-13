@@ -186,6 +186,17 @@ export type Person = {
   photo: Media;
 };
 
+export type Patron = {
+  name: string;
+  photo?: Media;
+};
+
+export type PatronSection = {
+  slug: string;
+  title: string;
+  members: Patron[];
+};
+
 export type Board = {
   slug: string;
   name: string;

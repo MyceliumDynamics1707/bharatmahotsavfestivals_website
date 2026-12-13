@@ -28,6 +28,7 @@ export const nav = [
   { label: "Guests", href: "/guests", anchor: "/guests" },
   { label: "Gallery", href: "/gallery", anchor: "#gallery" },
   { label: "Press", href: "/press", anchor: "#press" },
+  { label: "Patrons", href: "/patrons", anchor: "/patrons" },
   { label: "Team", href: "/team", anchor: "#team" },
 ];
 
@@ -54,6 +55,7 @@ export const footerNav = [
     heading: "Organisation",
     links: [
       { label: "Team", href: "/team" },
+      { label: "Patrons", href: "/patrons" },
       { label: "Associates", href: "/associates" },
       { label: "CSR — Confluence", href: "/csr" },
     ],
