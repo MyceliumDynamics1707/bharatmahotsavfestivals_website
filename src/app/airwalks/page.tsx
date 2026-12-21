@@ -18,6 +18,7 @@ export default function AirwalksPage() {
         eyebrow="Airwalks — the fashion show"
         title={airwalksIntro.quote}
         lede={airwalksIntro.blurb}
+        action={{ label: "Visit airwalks.in", href: airwalksIntro.href, external: true }}
         meta={[{ label: "Designers", value: String(designers.length) }]}
       />
 

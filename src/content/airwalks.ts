@@ -2,6 +2,7 @@ import type { Participant } from "./types";
 
 export const airwalksIntro = {
   title: "Airwalks",
+  href: "https://www.airwalks.in/",
   quote: "Airwalks isn't just a runway — it's a launchpad.",
   blurb:
     "Airwalks is where fashion finds its next big name. A dynamic runway platform built to spotlight designers, students and entrepreneurs at every stage of their journey — whether you're just starting out or already an established voice, Airwalks gives you the stage to showcase your craft, build your brand and connect with a truly global audience.",

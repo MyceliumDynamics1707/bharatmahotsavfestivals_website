@@ -77,19 +77,26 @@ export default async function AboutPage() {
                 </Reveal>
 
                 {/* EduCon has no destination yet, so it gets no dead link. */}
-                {programme.href.startsWith("/about#") ? null : (
+                {!programme.href.startsWith("/about#") || programme.external ? (
                   <Reveal delay={180}>
-                    <div className="mt-8">
-                      <ArrowLink href={programme.href}>
-                        {programme.slug === "bharat-gaurav-samman"
-                          ? "See the honours list"
-                          : programme.slug === "airwalks"
-                            ? "See the designers"
-                            : "Read more"}
-                      </ArrowLink>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {!programme.href.startsWith("/about#") ? (
+                        <ArrowLink href={programme.href}>
+                          {programme.slug === "bharat-gaurav-samman"
+                            ? "See the honours list"
+                            : programme.slug === "airwalks"
+                              ? "See the designers"
+                              : "Read more"}
+                        </ArrowLink>
+                      ) : null}
+                      {programme.external ? (
+                        <ArrowLink href={programme.external.href} external>
+                          {programme.external.label}
+                        </ArrowLink>
+                      ) : null}
                     </div>
                   </Reveal>
-                )}
+                ) : null}
 
                 <Reveal delay={220}>
                   <div className="mt-10">

@@ -1,4 +1,5 @@
 import type { Programme } from "./types";
+import { airwalksIntro } from "./airwalks";
 
 /**
  * The platforms that run inside Bharat Mahotsav, per the client document.
@@ -16,6 +17,7 @@ export const programmes: Programme[] = [
     blurb:
       "The summit convenes business leaders, entrepreneurs, investors, policymakers and innovators around emerging industries, strategic partnerships and new avenues for investment — connecting Indian enterprises with global investors, partners and markets.",
     href: "/about#bharat-connect",
+    external: { label: "Visit bharatconnect.live", href: "https://www.bharatconnect.live/" },
     image: { src: "/images/marquee-handshake.webp", alt: "Delegates meeting at the Bharat Connect summit" },
   },
   {
@@ -37,6 +39,7 @@ export const programmes: Programme[] = [
     blurb:
       "A runway platform built to spotlight designers, students and entrepreneurs at every stage of their journey — a stage to showcase craft, build a brand and reach a global audience.",
     href: "/airwalks",
+    external: { label: "Visit airwalks.in", href: airwalksIntro.href },
     image: { src: "/images/runway-couple.webp", alt: "Airwalks runway walk" },
   },
   {

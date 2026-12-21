@@ -55,6 +55,7 @@ export type Programme = {
   tagline: string;
   blurb: string;
   href: string;
+  external?: { label: string; href: string };
   image: Media;
   /** Marks the honours thread so the marigold accent stays scoped to it. */
   honours?: boolean;

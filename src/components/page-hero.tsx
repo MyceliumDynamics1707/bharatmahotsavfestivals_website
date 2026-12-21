@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Container, Eyebrow } from "./section";
+import { ArrowLink, Container, Eyebrow } from "./section";
 import { Reveal } from "./reveal";
 
 /** Shared masthead for every route below the home page. */
@@ -11,6 +11,7 @@ export function PageHero({
   meta,
   accent = "indigo",
   breadcrumb,
+  action,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -18,6 +19,7 @@ export function PageHero({
   meta?: { label: string; value: string }[];
   accent?: "indigo" | "marigold";
   breadcrumb?: { label: string; href: string };
+  action?: { label: string; href: string; external?: boolean };
 }) {
   return (
     <section className="pb-14 pt-32 md:pb-20 md:pt-44">
@@ -45,6 +47,16 @@ export function PageHero({
         {lede ? (
           <Reveal delay={120}>
             <p className="mt-7 max-w-2xl text-[1.0625rem] leading-relaxed text-secondary">{lede}</p>
+          </Reveal>
+        ) : null}
+
+        {action ? (
+          <Reveal delay={150}>
+            <div className="mt-8">
+              <ArrowLink href={action.href} external={action.external}>
+                {action.label}
+              </ArrowLink>
+            </div>
           </Reveal>
         ) : null}
 

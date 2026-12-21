@@ -109,24 +109,37 @@ export function ArrowLink({
   href,
   children,
   tone = "paper",
+  external = false,
 }: {
   href: string;
   children: ReactNode;
   tone?: "paper" | "ink";
+  external?: boolean;
 }) {
+  const className = `group inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors ${
+    tone === "ink"
+      ? "border-white/20 text-white hover:border-white/50 hover:bg-white/5"
+      : "border-hairline-strong text-ink hover:border-ink hover:bg-ink hover:text-white"
+  }`;
+  const arrow = (
+    <span className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
+      {external ? "↗" : "→"}
+    </span>
+  );
+
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer noopener" className={className}>
+        {children}
+        {arrow}
+      </a>
+    );
+  }
+
   return (
-    <Link
-      href={href}
-      className={`group inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors ${
-        tone === "ink"
-          ? "border-white/20 text-white hover:border-white/50 hover:bg-white/5"
-          : "border-hairline-strong text-ink hover:border-ink hover:bg-ink hover:text-white"
-      }`}
-    >
+    <Link href={href} className={className}>
       {children}
-      <span className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>
-        →
-      </span>
+      {arrow}
     </Link>
   );
 }
